@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko" data-style="formal" data-theme="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-Tp0zArvSdRd77lgnmZlDcZBWoZLb+kgKTdob0oF4L1s=' 'sha256-FgVN4AfIkOU2OJiP+hz23P6A6pBbS+md19JOjchxw1E='; connect-src https://nyyorjaqegknfamksthw.supabase.co; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-Tp0zArvSdRd77lgnmZlDcZBWoZLb+kgKTdob0oF4L1s=' 'sha256-2NPeeRPLEOC17RxiQAad3BvyHnX/kvOO02iD4BqXIgY='; connect-src https://nyyorjaqegknfamksthw.supabase.co; form-action 'none'; base-uri 'none'">
 <title>YG-1 제증명서 신청</title><style>/* YG-1 HR Web 표준 UI (HR Web Design Rule 0~1장, 시안 HR_Standard_UI.html). 토큰 값을 바꾸면 규칙 문서도 함께 고친다. */
 /* ---------- 1. A-Type : 모양 ---------- */
 html[data-style=formal]{
@@ -225,6 +225,7 @@ html[data-style=formal] .choice{gap:0} html[data-style=formal] .choice label+lab
 html[data-style=formal] .choice input:checked+span{background:var(--pri);color:var(--on-pri);position:relative;z-index:1}
 .part{margin-top:18px;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:0 18px 4px} .part[hidden],.fact[hidden]{display:none}
 .part h3{margin:0 -18px;padding:11px 18px;font-size:var(--fs-base);background:var(--pri-soft);color:var(--pri-text);border-bottom:1px solid var(--line);border-radius:var(--r-md) var(--r-md) 0 0}
+.part>p{margin:8px 0} .part>h3+p{margin-top:12px} .part>.btn{margin:4px 0 12px}
 .part>fieldset:last-child,.kinds{border-bottom:0}
 .fact{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 a.btn{text-decoration:none}
@@ -288,6 +289,8 @@ html[data-style=formal] .al{border-radius:var(--r-xs);border-width:1px 1px 1px 4
 /* ---------- 반응형 · 움직임 ---------- */
 @media(max-width:860px){.shell{margin-left:0} .side{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px} .side .brand{display:none} .snav{display:flex;flex-wrap:wrap;gap:6px} .snav .grp{display:none} .snav button{width:auto} .top .tbrand{display:flex}
 main,html[data-style=soft] main,html.side-off body:not(.noside) main{padding:18px 14px 32px} .top{gap:10px;padding:0 12px} .seg .lbl-l{display:none}}
+/* 좁은 화면에서는 로고 줄이 맨 위, 메뉴가 그 아래. 인쇄는 쪽 나눔이 깨지지 않게 제외한다 */
+@media screen and (max-width:860px){body{display:flex;flex-direction:column} .shell{display:contents} .top{order:-1} main{min-width:0}}
 @media(max-width:600px){.tipi{position:static} .tipi [role=tooltip]{left:14px;right:14px;top:auto;width:auto;max-width:none;margin-top:26px} fieldset{padding-left:0} legend{width:100%;margin:0}
 /* 휴대폰: 손가락으로 누르기 좋은 크기로 키우고, 쓸 일이 없는 접기와 전체 화면은 뺀다. 글자가 16px보다 작으면 아이폰이 입력할 때 화면을 확대한다 */
 .fold-top,#fsBtn{display:none} .phead h1{font-size:21px}
@@ -316,8 +319,8 @@ try{const r=document.documentElement,g=k=>localStorage.getItem(k);
 r.dataset.style=g('hrui-style')==='soft'?'soft':'formal';
 r.dataset.theme=(g('hrui-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'dark':'light';
 r.classList.toggle('side-off',g('hrui-side')==='off');r.classList.toggle('top-off',g('hrui-top')==='off')}catch{}
-</script><body class=""><aside class="side" aria-label="주 메뉴"><a class="brand " href="#" aria-label="YG-1 증명서 발급"><span class="logo" role="img" aria-label="YG-1"></span><span class="bt"><b>증명서 발급</b></span></a><nav class="snav"><button type="button" data-view="work" class="on" aria-current="page"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>증빙 서류 신청</span></button><button type="button" data-view="guide"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><span>신청 매뉴얼</span></button></nav></aside>
-<button type="button" class="fold-side" id="sideBtn"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path class="sc" d="M15 6l-6 6 6 6"/><path class="so" d="M9 6l6 6-6 6"/></svg></button><div class="shell"><header class="top"><a class="brand tbrand" href="#" aria-label="YG-1 증명서 발급"><span class="logo" role="img" aria-label="YG-1"></span><span class="bt"><b>증명서 발급</b></span></a>
+</script><body class=""><aside class="side" aria-label="주 메뉴"><a class="brand " href="#" aria-label="YG-1 제증명 발급"><span class="logo" role="img" aria-label="YG-1"></span><span class="bt"><b>제증명 발급</b></span></a><nav class="snav"><button type="button" data-view="work" class="on" aria-current="page"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>증빙 서류 신청</span></button><button type="button" data-view="guide"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><span>신청 매뉴얼</span></button></nav></aside>
+<button type="button" class="fold-side" id="sideBtn"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path class="sc" d="M15 6l-6 6 6 6"/><path class="so" d="M9 6l6 6-6 6"/></svg></button><div class="shell"><header class="top"><a class="brand tbrand" href="#" aria-label="YG-1 제증명 발급"><span class="logo" role="img" aria-label="YG-1"></span><span class="bt"><b>제증명 발급</b></span></a>
 <div class="tools"><div class="seg" role="group" aria-label="화면 표준 선택"><button type="button" data-set-style="formal" aria-label="A-Type"><span class="sw"></span><span class="lbl-l">A-Type</span></button>
 <button type="button" data-set-style="soft" aria-label="B-Type"><span class="sw s"></span><span class="lbl-l">B-Type</span></button></div>
 <button type="button" class="icbtn" id="themeBtn"><svg class="i on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -365,7 +368,7 @@ r.classList.toggle('side-off',g('hrui-side')==='off');r.classList.toggle('top-of
 <section class="card"><div class="ch"><h2>서류별 받는 방법</h2></div><div class="tw"><table class="list"><thead><tr><th>서류</th><th>받는 방법</th></tr></thead><tbody><tr><td class="long"><b>재직/경력증명서</b></td><td class="long">승인 후 이 화면에서 직접 출력하거나 PDF로 저장</td></tr><tr><td class="long"><b>원천징수영수증<br>원천징수부<br>갑근세납세필증명서</b></td><td class="long">신청할 때 적은 이메일로 수신</td></tr></tbody></table></div></section>
 <section class="card"><div class="ch"><h2>재직/경력증명서 신청</h2></div><ol class="steps"><li><h3>서류 선택</h3><p>[재직/경력증명서]를 누릅니다. 급여 서류도 필요하면 [급여 관련 증빙서류]를 함께 누릅니다. 서류별로 입력 칸이 따로 열리고, 신청은 한 번만 합니다.</p><p>재직 중이면 재직증명서, 퇴직했으면 경력증명서로 자동 발급됩니다.</p><div class="demo" inert aria-hidden="true"><span class="choice many"><label><input type="checkbox" name="guide-kind" value="재직/경력증명서" checked><span>재직/경력증명서</span></label><label><input type="checkbox" name="guide-kind" value="급여 관련 증빙서류"><span>급여 관련 증빙서류</span></label></span></div></li><li><h3>성명, 본인 확인</h3><p>성명을 적고, 생년월일을 달력에서 고릅니다.</p><p>사번으로 확인하려면 [사번]을 누르고 사번을 적습니다.</p><div class="demo" inert aria-hidden="true"><div class="row"><b>성명</b><input class="inp" value="홍길동" tabindex="-1" readonly></div><div class="row"><b>본인 확인</b><span class="choice"><label><input type="radio" name="guide-by1" value="생년월일" required checked><span>생년월일</span></label><label><input type="radio" name="guide-by1" value="사번" required><span>사번</span></label></span><input class="inp" value="1990-01-01" tabindex="-1" readonly></div></div></li><li><h3>주소, 주민번호 표시 여부</h3><p>제출할 곳에서 요구할 때만 [Y]를 고릅니다. [N]이면 증명서에 그 칸이 없습니다.</p><p>주소와 주민번호 뒷자리는 지금 적지 않고 출력할 때 적습니다.</p><div class="demo" inert aria-hidden="true"><div class="row"><b>주소 기재</b><span class="choice"><label><input type="radio" name="guide-addr" value="Y" required><span>Y</span></label><label><input type="radio" name="guide-addr" value="N" required checked><span>N</span></label></span></div><div class="row"><b>주민번호 출력</b><span class="choice"><label><input type="radio" name="guide-rrn" value="Y" required checked><span>Y</span></label><label><input type="radio" name="guide-rrn" value="N" required><span>N</span></label></span></div><div class="row"><b>뒷자리 출력</b><span class="choice"><label><input type="radio" name="guide-back" value="Y" required><span>Y</span></label><label><input type="radio" name="guide-back" value="N" required checked><span>N</span></label></span><span>900101-*******</span></div></div></li><li><h3>발급 용도</h3><p>제출할 곳을 고릅니다. 맞는 것이 없으면 [기타]를 누릅니다.</p><div class="demo" inert aria-hidden="true"><span class="choice"><label><input type="radio" name="guide-use1" value="본인 확인용" required><span>본인 확인용</span></label><label><input type="radio" name="guide-use1" value="금융기관 제출용" required checked><span>금융기관 제출용</span></label><label><input type="radio" name="guide-use1" value="관공서 제출용" required><span>관공서 제출용</span></label><label><input type="radio" name="guide-use1" value="비자 신청용" required><span>비자 신청용</span></label><label><input type="radio" name="guide-use1" value="기타" required><span>기타</span></label></span></div></li><li><h3>미리보기, 신청</h3><p>[미리보기]로 양식을 확인하고 [신청]을 누릅니다.</p><div class="demo" inert aria-hidden="true"><span class="btn">미리보기</span><span class="btn p">신청</span></div></li><li><h3>승인 대기</h3><p>인사팀이 확인하는 동안 창을 닫아도 됩니다.</p><p><b>신청한 기기와 브라우저로</b> 이 화면을 다시 열면 결과가 나옵니다. 승인 알림은 따로 가지 않습니다.</p></li><li><h3>출력, PDF 저장</h3><p>주소나 주민번호를 [Y]로 골랐으면 화면 위쪽 칸에 적습니다.</p><p>내용을 확인하고 [인쇄 / PDF 저장]을 누릅니다. PDF로 받으려면 프린터에서 'PDF로 저장'을 고릅니다.</p><div class="demo" inert aria-hidden="true"><span class="btn p">인쇄 / PDF 저장</span></div></li></ol><div class="al no"><b>출력 전 확인</b><br>인쇄 창을 한 번 열면 취소해도 증명서가 닫히고 다시 열 수 없습니다. 출력하지 않아도 승인 후 1일이 지나면 닫힙니다.</div></section>
 <section class="card"><div class="ch"><h2>급여 관련 증빙서류 신청</h2></div><ol class="steps"><li><h3>서류 선택</h3><p>[급여 관련 증빙서류]를 누르고 필요한 서류를 모두 고릅니다.</p><p>원천징수영수증은 홈택스에서 본인이 직접 발급할 수 있습니다. 회사 직인이 필요한 경우에만 신청해 주세요.</p><div class="demo" inert aria-hidden="true"><span class="choice many"><label><input type="checkbox" name="guide-kind" value="재직/경력증명서"><span>재직/경력증명서</span></label><label><input type="checkbox" name="guide-kind" value="급여 관련 증빙서류" checked><span>급여 관련 증빙서류</span></label></span><span class="choice many"><label><input type="checkbox" name="guide-doc" value="원천징수영수증" checked><span>원천징수영수증</span></label><label><input type="checkbox" name="guide-doc" value="원천징수부"><span>원천징수부</span></label><label><input type="checkbox" name="guide-doc" value="갑근세납세필증명서"><span>갑근세납세필증명서</span></label></span></div></li><li><h3>성명, 본인 확인</h3><p>성명을 적고, 생년월일을 달력에서 고릅니다.</p><p>사번으로 확인하려면 [사번]을 누르고 사번을 적습니다.</p><div class="demo" inert aria-hidden="true"><div class="row"><b>성명</b><input class="inp" value="홍길동" tabindex="-1" readonly></div><div class="row"><b>본인 확인</b><span class="choice"><label><input type="radio" name="guide-by2" value="생년월일" required checked><span>생년월일</span></label><label><input type="radio" name="guide-by2" value="사번" required><span>사번</span></label></span><input class="inp" value="1990-01-01" tabindex="-1" readonly></div></div></li><li><h3>귀속연도</h3><p>급여를 받은 연도를 고릅니다. 2025년에 받은 급여라면 2025년입니다.</p><div class="demo" inert aria-hidden="true"><select class="inp" tabindex="-1"><option>2025년</option></select></div></li><li><h3>수령 이메일</h3><p>서류를 받을 이메일 주소를 적습니다. 주소가 틀리면 받을 수 없으니 한 번 더 확인합니다.</p><div class="demo" inert aria-hidden="true"><input class="inp" value="name@example.com" tabindex="-1" readonly></div></li><li><h3>발급 용도, 신청</h3><p>제출할 곳을 고르고 [신청]을 누릅니다.</p><div class="demo" inert aria-hidden="true"><span class="choice"><label><input type="radio" name="guide-use2" value="본인 확인용" required><span>본인 확인용</span></label><label><input type="radio" name="guide-use2" value="금융기관 제출용" required checked><span>금융기관 제출용</span></label><label><input type="radio" name="guide-use2" value="관공서 제출용" required><span>관공서 제출용</span></label><label><input type="radio" name="guide-use2" value="비자 신청용" required><span>비자 신청용</span></label><label><input type="radio" name="guide-use2" value="기타" required><span>기타</span></label></span><span class="btn p">신청</span></div></li><li><h3>이메일 수신</h3><p>급여 담당자가 확인한 뒤 이메일로 서류를 보냅니다. 이 화면에는 결과가 나오지 않습니다.</p></li></ol></section>
-<section class="card"><div class="ch"><h2>자주 묻는 질문</h2></div><dl class="asks"><dt>다시 열었는데 결과가 안 나오는 경우</dt><dd>신청한 기기와 브라우저가 맞는지 확인해 주세요. 다른 휴대폰이나 PC에서는 결과가 나오지 않습니다. 다른 기기에서 받으려면 신청한 기기에서 [다른 기기용 주소 복사]를 눌러 그 주소로 엽니다.</dd><dt>증명서가 닫힌 경우</dt><dd>출력했거나 승인 후 1일이 지나면 닫힙니다. 더 필요하면 새로 신청해 주세요.</dd><dt>반려된 경우</dt><dd>화면에 나온 사유를 확인하고 [지우고 새로 신청]을 눌러 다시 신청합니다.</dd><dt>증명서가 여러 장 필요한 경우</dt><dd>용도가 같으면 PDF로 저장해 여러 장 인쇄합니다. 용도가 다르면 첫 증명서를 출력한 뒤 새로 신청합니다.</dd><dt>잘못 적고 신청한 경우</dt><dd>인사팀에 알려 주세요. 재직/경력증명서는 [이 기기에서 지우기]를 누른 뒤 새로 신청합니다.</dd><dt>개인정보 저장 여부</dt><dd>주소와 주민번호 뒷자리는 저장되지 않습니다. 출력할 때 그 화면에서만 쓰입니다.</dd></dl></section></div></main></div><script>{
+<section class="card"><div class="ch"><h2>자주 묻는 질문</h2></div><dl class="asks"><dt>다시 열었는데 결과가 안 나오는 경우</dt><dd>신청한 기기와 브라우저가 맞는지 확인해 주세요. 다른 휴대폰이나 PC에서는 결과가 나오지 않습니다. 다른 기기에서 받으려면 신청한 기기에서 [출력용 링크 복사]를 눌러 그 링크로 엽니다.</dd><dt>증명서가 닫힌 경우</dt><dd>출력했거나 승인 후 1일이 지나면 닫힙니다. 더 필요하면 새로 신청해 주세요.</dd><dt>반려된 경우</dt><dd>화면에 나온 사유를 확인하고 [지우고 새로 신청]을 눌러 다시 신청합니다.</dd><dt>증명서가 여러 장 필요한 경우</dt><dd>용도가 같으면 PDF로 저장해 여러 장 인쇄합니다. 용도가 다르면 첫 증명서를 출력한 뒤 새로 신청합니다.</dd><dt>잘못 적고 신청한 경우</dt><dd>인사팀에 알려 주세요. 재직/경력증명서는 [신청 기록 삭제]를 누른 뒤 새로 신청합니다.</dd><dt>개인정보 저장 여부</dt><dd>주소와 주민번호 뒷자리는 저장되지 않습니다. 출력할 때 그 화면에서만 쓰입니다.</dd></dl></section></div></main></div><script>{
 {const r=document.documentElement,q=s=>document.querySelector(s),save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const name=(b,t)=>{if(b){b.title=t;b.setAttribute('aria-label',t)}};
 const draw=()=>{document.querySelectorAll('[data-set-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.setStyle===r.dataset.style));
@@ -419,8 +422,12 @@ if(addr&&!addr.value.trim()){alert('주소를 입력해 주세요.');addr.focus(
 };
 const $=s=>document.querySelector(s),note=t=>{$('#msg').textContent=t;$('#msg').hidden=false};
 const store=v=>{try{return v===undefined?localStorage.getItem('cert')||'':v?localStorage.setItem('cert',v):localStorage.removeItem('cert')}catch{return ''}};
+// 증명서를 기다리는 동안 함께 신청한 급여 서류. 화면을 다시 열어도 접수된 것이 보이게 남긴다. 이메일은 남기지 않는다
+const paid=v=>{try{return v===undefined?localStorage.getItem('cert_pay')||'':v?localStorage.setItem('cert_pay',v):localStorage.removeItem('cert_pay')}catch{return ''}};
+const status=(title,state,...lines)=>{const e=document.createElement('section');e.className='part';e.innerHTML='<h3></h3><p><b></b></p>';e.querySelector('h3').textContent=title;e.querySelector('b').textContent=state;
+for(const t of lines){const p=document.createElement('p');p.textContent=t;e.append(p)}return e};
 const button=(t,f)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=t;b.onclick=()=>f(b);return b};
-const forget=t=>button(t,()=>{if(!confirm('이 기기에서 신청 기록을 지웁니다. 지우면 이 기기에서는 다시 열 수 없습니다.'))return;store('');history.replaceState(null,'',location.pathname+location.search);location.reload()});
+const forget=t=>button(t,()=>{if(!confirm('이 기기에서 신청 기록을 지웁니다. 지우면 이 기기에서는 다시 열 수 없습니다.'))return;store('');paid('');history.replaceState(null,'',location.pathname+location.search);location.reload()});
 // 귀속연도는 여는 날 기준으로 올해부터 6년. 파일을 다시 올리지 않아도 해가 바뀌면 늘어난다
 for(let y=+new Date(Date.now()+324e5).toISOString().slice(0,4),i=0;i<6;i++)$('[name=year]').add(new Option(y-i+'년',y-i));
 const cert=$('[name=cert]'),pay=$('[name=pay]'),docs=[...document.querySelectorAll('[name=doc]')];
@@ -429,44 +436,45 @@ docs[0].setCustomValidity(!pay.checked||docs.some(d=>d.checked)?'':'필요한 �
 $('#apply').addEventListener('change',rule);rule();
 const turn=(c,p)=>{cert.checked=c;pay.checked=p;pay.dispatchEvent(new Event('change',{bubbles:true}))};
 // 증명서 결과를 기다리는 동안에도 급여 관련 증빙서류는 신청할 수 있다. 증명서를 또 신청하면 앞 신청을 잃으므로 그 선택지는 감춘다
-const payOnly=()=>{cert.disabled=true;cert.closest('label').hidden=true;turn(false,true);$('#state').hidden=true;$('#new').hidden=false};
+const payOnly=()=>{$('#apply .btn.p').disabled=false;cert.disabled=true;cert.closest('label').hidden=true;turn(false,true);$('#state').hidden=true;$('#new').hidden=false};
 const show=async()=>{const m=(location.hash||'#'+store()).match(/^#([\w-]{22})\.([\w-]{43})$/);
 if(!m)return;
 $('#new').hidden=true;const box=$('#state');box.hidden=false;box.innerHTML='<div class="ch"><h2>신청 결과</h2></div><p></p>';const say=t=>box.querySelector('p').textContent=t;
 try{const r=await rpc('cert_result',{p_id:m[1]});
-if(r===null){if(store()===m[1]+'.'+m[2])store('');say('이미 출력했거나 기간이 지나 닫혔습니다. 증명서가 더 필요하면 새로 신청해 주세요.');return box.append(button('새로 신청',()=>{history.replaceState(null,'',location.pathname+location.search);location.reload()}))}
-if(!r){const file=location.protocol==='file:';say('인사팀이 확인하고 있습니다. 나중에 이 '+(file?'PC에서 받은 파일을':'기기에서 신청 화면을')+' 다시 열면 결과가 바로 나옵니다. 승인된 증명서는 1일 동안만 열립니다. 따로 저장할 것은 없습니다.');
-const p=document.createElement('p'),d=document.createElement('div');p.className='muted';d.className='act';
+if(r===null){if(store()===m[1]+'.'+m[2]){store('');paid('')}say('이미 출력했거나 기간이 지나 닫혔습니다. 증명서가 더 필요하면 새로 신청해 주세요.');return box.append(button('새로 신청',()=>{history.replaceState(null,'',location.pathname+location.search);location.reload()}))}
+if(!r){const file=location.protocol==='file:',d=document.createElement('div'),mine=store()===m[1]+'.'+m[2];d.className='act';box.querySelector('p').remove();
+box.append(status('재직/경력증명서','승인 대기','승인되면 이 화면에 증명서가 나옵니다.',file?'나중에 이 PC에서 신청 파일을 다시 열어 확인해 주세요.':'나중에 이 기기에서 신청 링크를 다시 열어 확인해 주세요.','승인 후 1일 안에 출력해 주세요.'));
+if(mine&&paid())box.append(status('급여 관련 증빙서류','접수 완료',paid(),'급여 담당자가 '+(mailed||'신청할 때 적은 이메일')+'로 보내 드립니다.'));
 // 파일로 열면 주소가 이 PC의 파일 위치라 다른 기기에서 쓸 수 없다
-if(file)p.textContent='신청한 이 PC에서만 열립니다. 여럿이 쓰는 PC라면 출력까지 마친 뒤 자리를 떠나세요.';
-else{p.textContent='다른 기기에서 받으려면 주소를 복사해 가세요. 이 주소를 아는 사람은 증명서를 볼 수 있으니 다른 사람에게 보내지 마세요. 여럿이 쓰는 PC라면 주소를 복사한 뒤 기록을 지우세요.';
-d.append(button('다른 기기용 주소 복사',b=>navigator.clipboard.writeText(location.href.split('#')[0]+m[0]).then(()=>b.textContent='복사했습니다')))}
-d.append(button('급여 관련 증빙서류 신청',payOnly),forget('이 기기에서 지우기'));return box.append(p,d)}
+if(!file){box.append(status('다른 기기에서 출력','링크 복사 후 그 기기에서 열기','링크를 받은 사람은 증명서를 볼 수 있으니 본인만 사용해 주세요.'));
+box.lastChild.append(button('출력용 링크 복사',b=>navigator.clipboard.writeText(location.href.split('#')[0]+m[0]).then(()=>b.textContent='복사 완료')))}
+if(mine&&!paid())d.append(button('급여 관련 증빙서류 추가 신청',payOnly));
+d.append(forget('신청 기록 삭제'));return box.append(d)}
 const o=await open_(m[2],r);if(o.reason){say('반려되었습니다. 사유: '+o.reason);return box.append(forget('지우고 새로 신청'))}
-$('#work').innerHTML=o.html;document.title=o.title;showCert();$('.cbar').append(forget('이 기기에서 지우기'));
-const lock=done=>{clearInterval(poll);store('');history.replaceState(null,'',location.pathname+location.search);document.title='YG-1 제증명서 신청';
+$('#work').innerHTML=o.html;document.title=o.title;showCert();$('.cbar').append(forget('신청 기록 삭제'));
+const lock=done=>{clearInterval(poll);store('');paid('');history.replaceState(null,'',location.pathname+location.search);document.title='YG-1 제증명서 신청';
 $('#work').innerHTML='<section class="card"><div class="ch"><h2>증명서가 닫혔습니다</h2></div><p></p></section>';
 $('.card p').textContent=(done?'발급이 끝나 닫았습니다.':'개인정보 보호를 위해 자동으로 닫았습니다.')+' 더 필요하면 새로 신청해 주세요.';$('.card').append(button('새로 신청',()=>location.reload()))};
 closing(86400,lock);
 // 인쇄한 뒤 새로 고쳤거나 다른 기기에 열어 둔 화면도 닫는다
 const poll=setInterval(()=>rpc('cert_result',{p_id:m[1]}).then(r=>r===null&&lock()).catch(()=>{}),6e4);
 addEventListener('beforeprint',()=>clearInterval(poll),{once:true});
-addEventListener('beforeprint',()=>rpc('cert_printed',{p_id:m[1]}).catch(()=>alert('인터넷 연결이 끊겨 다른 기기에서는 닫히지 않을 수 있습니다. 다 쓴 뒤 [이 기기에서 지우기]를 눌러 주세요.')),{once:true})
+addEventListener('beforeprint',()=>rpc('cert_printed',{p_id:m[1]}).catch(()=>alert('인터넷 연결이 끊겨 다른 기기에서는 닫히지 않을 수 있습니다. 다 쓴 뒤 [신청 기록 삭제]를 눌러 주세요.')),{once:true})
 }catch(e){say('결과를 열지 못했습니다. 주소 전체를 복사했는지 확인해 주세요. ('+e.message+')')}};
 const send=async form=>{const id=enc(crypto.getRandomValues(new Uint8Array(16))),raw=crypto.getRandomValues(new Uint8Array(32)),key=enc(raw);
 const pub=await crypto.subtle.importKey('jwk',O.pub,RSA,false,['encrypt']);
 await rpc('cert_submit',{p_id:id,p_req:enc(await crypto.subtle.encrypt(RSA,pub,raw))+'.'+await seal(key,form)});return id+'.'+key};
-let mailed='';
+let mailed='',items='';
 $('#apply').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;$('#msg').hidden=true;
 try{const f=new FormData(e.target),o={},p={};
 // 이름이 pay_로 시작하는 칸은 급여 서류의 용도와 요청사항이다. 각 담당자에게 그 서류의 내용만 보낸다
 for(const [k,v] of f)if(k.startsWith('pay_'))p[k.slice(4)]=v;else if(!['doc','year','email','cert','pay'].includes(k))o[k]=v;
 // 급여를 먼저 보내고 선택을 끈다. 이어서 증명서가 실패해 다시 눌러도 급여가 두 번 가지 않는다
-if(pay.checked){await send({name:o.name,by:o.by,birth:o.birth,id:o.id,...p,year:f.get('year'),email:f.get('email'),doc:f.getAll('doc').join(', ')});mailed='급여 담당자가 확인한 뒤 '+f.get('email')+' 주소로 서류를 보냅니다.';if(cert.checked)turn(true,false)}
-if(cert.checked){const at=await send(o);e.target.reset();store(at);history.replaceState(null,'','#'+at);await show();
-if(mailed){const p=document.createElement('p');p.innerHTML='<b>급여 관련 증빙서류 접수 완료</b><br>';p.append(mailed);$('#state').append(p)}return scrollTo(0,0)}
-const s=$('#state');s.innerHTML='<div class="ch"><h2>신청 완료</h2></div><p></p>';s.querySelector('p').textContent=mailed;
-s.append(button('확인',()=>location.reload()));$('#new').hidden=true;s.hidden=false;return scrollTo(0,0)}
+if(pay.checked){await send({name:o.name,by:o.by,birth:o.birth,id:o.id,...p,year:f.get('year'),email:f.get('email'),doc:f.getAll('doc').join(', ')});mailed=f.get('email')+' ';items=f.getAll('doc').join(', ')+' ('+f.get('year')+'년)';if(cert.checked)turn(true,false);else if(store()){paid(items);return location.reload()}}
+if(cert.checked){const at=await send(o);e.target.reset();store(at);paid(items);history.replaceState(null,'','#'+at);await show();
+return scrollTo(0,0)}
+const s=$('#state');s.innerHTML='<div class="ch"><h2>신청 결과</h2></div>';s.append(status('급여 관련 증빙서류','접수 완료',items,'급여 담당자가 '+mailed+'로 보내 드립니다.'));const d=document.createElement('div');d.className='act';s.append(d);
+d.append(button('확인',()=>location.reload()));$('#new').hidden=true;s.hidden=false;return scrollTo(0,0)}
 catch(x){note((mailed?'급여 관련 증빙서류는 접수되었습니다. 재직/경력증명서만 다시 신청해 주세요: ':'신청하지 못했습니다: ')+x.message);scrollTo(0,0)}b.disabled=false});
 const views=document.querySelectorAll('[data-view]');
 views.forEach(b=>b.onclick=()=>{views.forEach(x=>{const on=x===b;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current');$('#'+x.dataset.view).hidden=!on});scrollTo(0,0)});
