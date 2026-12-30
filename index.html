@@ -185,6 +185,9 @@ html.no-side .side,html.no-side .fold-side{display:none}html.no-side .shell{marg
 html[data-style=soft] .me .av{border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--accent))}
 a.me{color:inherit;text-decoration:none}#user:empty{display:none}
 .snav-top{margin-bottom:2px}#nav h6{margin-top:14px}
+.snav-row{display:flex;align-items:center;gap:2px}.snav-row .snav-top{flex:1;min-width:0}.snav-sub[hidden]{display:none}
+#nav .fold{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}#nav .fold:hover{background:var(--surface-3);color:var(--text)}.fold i{display:block;font-style:normal;font-size:10px;transition:transform .15s}.fold[aria-expanded=false] i{transform:rotate(-90deg)}
+.fold-all{display:block;margin:0 4px 6px auto;padding:4px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text-2);font:inherit;font-size:12px;font-weight:600;cursor:pointer}.fold-all[hidden]{display:none}.fold-all:hover{background:var(--surface-3);color:var(--text)}
 /* 요약 칸 */
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-bottom:var(--gap)}.sum .panel{margin:0;padding:16px 20px;border-left:4px solid var(--pri)}.sum .panel.g{border-left-color:var(--pos)}.sum .panel.a{border-left-color:var(--warn)}.sum .panel.r{border-left-color:var(--neg)}
 .sum b{font-size:var(--fs-xs);color:var(--muted)}.sum .n{margin:4px 0 0}.sum small{font-size:var(--fs-sm);font-weight:600;color:var(--muted);margin-left:3px}
@@ -231,7 +234,7 @@ html[data-style=soft] .sum .panel::before{content:"";position:absolute;left:0;to
 html[data-style=soft] th:first-child{border-radius:10px 0 0 10px}html[data-style=soft] th:last-child{border-radius:0 10px 10px 0}
 @media(max-width:860px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.me>span+span{display:none}
   /* 좁은 화면에서는 메뉴를 위에 가로로 편다 */
-  html:not(.no-side) .side{display:block;position:static;width:auto;border:0;border-bottom:1px solid var(--line);padding:8px 12px}.side .brand,#nav .grp{display:none}#nav{display:flex;flex-wrap:wrap;gap:4px}#nav .snav-top{width:auto;padding:7px 10px}}
+  html:not(.no-side) .side{display:block;position:static;width:auto;border:0;border-bottom:1px solid var(--line);padding:8px 12px}.side .brand,#nav :is(.grp,.fold),.fold-all{display:none}#nav .grp+div[hidden]{display:block!important}#nav{display:flex;flex-wrap:wrap;gap:4px}#nav .snav-top{width:auto;padding:7px 10px}}
 @media(max-width:860px){.shell{margin-left:0}.top .brand{display:flex}}@media(max-width:480px){.top .brand b{display:none}}
 @media print{.side,.fold-side{display:none!important}.shell{margin-left:0}}
 
@@ -279,7 +282,7 @@ th label.in{color:inherit}
 .report header{margin:18px 0 6px}.report header h1{margin:0}.tier{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}.seat{min-width:104px;padding:8px 14px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface)}.seat small{display:block;color:var(--muted)}.seat.lead{background:var(--surface-3)}.seat.new{border:2px dashed var(--pri);background:var(--pri-soft);color:var(--pri-text)}.seat.new small{color:inherit;font-weight:700}
 .report h3{margin:16px 0 8px}.report h3:first-child{margin-top:0}.report summary h3{display:inline}.bio th{width:90px;white-space:nowrap}.bio td{width:40%}.gist{margin:0;padding-left:18px}.gist li{margin-bottom:8px}
 .sheet{overflow-x:auto;border:1px solid var(--line-strong);border-radius:10px;padding:18px 22px}.sheet h4{text-align:center;font-size:17px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line-strong)}.sheet ol{margin:0 0 12px;padding-left:20px}.sheet table{border-collapse:collapse;width:100%}.sheet th,.sheet td{border:1px solid var(--line-strong)!important;border-radius:0!important;vertical-align:top}.sheet th{text-align:center;width:1%;white-space:nowrap}.sheet tr:first-child th:last-child{width:auto}.sheet th.tall{white-space:normal;width:34px;min-width:34px;word-break:break-all}.sheet td ol{margin:6px 0 0}.sheet textarea{width:100%;field-sizing:content;min-height:44px}
-#nav .snav-sub a.in{padding-left:26px}main :is([id],.cand h3){scroll-margin-top:84px}#nav .snav-sub{padding:0 0 4px 26px}#nav .snav-sub a{padding:3px 10px;margin-bottom:0;font-size:12.5px;line-height:1.5;border-radius:7px}#nav .snav-top{padding-block:7px;margin-bottom:0}#nav .grp{margin-top:6px}html[data-style=soft] .side .brand{background:var(--side-bg);margin-inline:-12px;padding-inline:18px}#nav button.snav-top{color:var(--text-2);box-shadow:none;height:auto;min-height:0}@media(max-width:860px){.snav-sub{display:none}}.job{margin:4px 0 10px}.job>b{display:block;padding:6px 12px;font-size:13px}.job .snav-top{padding-left:22px}.job .left{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}.mine a{white-space:nowrap}.mine .dot{display:inline-block;vertical-align:middle;margin-right:6px}
+#nav .snav-sub a.in{padding-left:26px}main :is([id],.cand h3){scroll-margin-top:84px}#nav .snav-sub{padding:0 0 4px 26px}#nav .snav-sub a{padding:3px 10px;margin-bottom:0;font-size:12.5px;line-height:1.5;border-radius:7px}#nav .snav-top{padding-block:7px;margin-bottom:0}#nav .grp{margin-top:6px}html[data-style=soft] .side .brand{background:var(--side-bg);margin-inline:-12px;padding-inline:18px}#nav button.snav-top{color:var(--text-2);box-shadow:none;height:auto;min-height:0}@media(max-width:860px){.snav-sub{display:none}}.job{margin:4px 0 10px}.job>b{display:block;padding:6px 12px;font-size:13px}.job .snav-top{padding-left:22px}.job .snav-top{align-items:flex-start;line-height:1.4}.duty{margin:0;padding-left:18px}.duty li{margin:3px 0}.duty a{white-space:normal}.prior{margin:0;overflow-wrap:anywhere}.prior li+li{margin-top:8px}.slotbox{margin-top:10px}.job .left{margin-left:auto;white-space:nowrap;font-size:12px;font-weight:700;color:var(--muted)}.mine a{white-space:nowrap}.mine .dot{display:inline-block;vertical-align:middle;margin-right:6px}
 .judge{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}.judge [aria-pressed=true][value=충족]{background:var(--pos);border-color:var(--pos);color:var(--surface)!important}.judge [aria-pressed=true][value=미충족]{background:var(--neg,#C22F2F);border-color:var(--neg,#C22F2F);color:var(--surface)!important}
 .slot-err{color:var(--red,#C22F2F);font-weight:700;margin:10px 0 0}.slot-err:empty{display:none}
 .sheet table+h4{margin-top:22px}
@@ -333,14 +336,22 @@ form:has([name=mode][value=화상]:checked) .offline,form:has([name=mode][value=
 @media(max-width:860px){main,html[data-style=soft] main{padding:18px 14px 48px}.seg .lbl-l{display:none}.top{gap:10px;padding:0 12px}.panel{padding:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{.top,.toast,#mode,main button,a.btn{display:none!important}.panel{box-shadow:none;break-inside:avoid}}
+.g-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.acc td{vertical-align:top}.role{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;max-width:420px}.role+.role{border-top:1px solid var(--line)}.acc .role+.row{margin-top:6px}.hand{margin-top:10px}main .acc button.sw{min-height:32px;height:32px;padding:0 14px;border-radius:999px;font-size:12px}.login .bio th{width:84px}.login .bio{margin:10px 0 14px;width:100%}
+/* 지원자별 일정표 */
+.gantt{display:grid;grid-template-columns:148px minmax(0,1fr);max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:8px}.g-name{position:sticky;left:0;z-index:3;background:var(--surface);padding:7px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;font-size:var(--fs-sm);line-height:1.35}.g-name .sub{font-size:11px}
+.g-track{display:grid;grid-template-columns:repeat(var(--days),minmax(46px,1fr));grid-template-rows:30px 22px;row-gap:3px;padding:5px 0;border-bottom:1px solid var(--line);min-width:calc(var(--days)*46px)}.g-day{grid-row:1/3;margin:-5px 0;border-right:1px solid var(--line)}.g-day.off{background:var(--surface-3)}.g-day.today{box-shadow:inset 2px 0 var(--neg)}
+.g-track.g-head{position:sticky;top:0;z-index:2;grid-template-rows:auto;padding:0;background:var(--surface-2)}.g-name.g-head{top:0;z-index:4;background:var(--surface-2);font-weight:700}.g-head>span{padding:5px 2px;text-align:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;border-right:1px solid var(--line)}.g-head small{display:block;font-weight:400;color:var(--muted)}.g-head .off{color:var(--neg)}.g-head .today{box-shadow:inset 2px 0 var(--neg)}.g-head .today small{color:var(--neg);font-weight:700}
+.g-bar{grid-row:1;z-index:1;margin:4px 1px;padding:0 6px;border-radius:4px;background:var(--pri-soft);color:var(--pri-text);border:1px solid var(--pri-text);font-size:11px;font-weight:700;line-height:20px;white-space:nowrap;overflow:clip}.g-bar b{position:sticky;left:156px}.g-bar.now{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+.g-iv{grid-row:1;z-index:1;margin:0 1px;border-radius:4px;background:var(--pos);color:var(--surface);box-shadow:0 0 0 2px var(--surface);font-size:10px;line-height:15px;text-align:center}.g-iv b{display:block;font-size:11px}.g-iv.wait{background:var(--surface);color:var(--pos);border:1.5px dashed var(--pos);line-height:13px}
+.g-mail{grid-row:2;z-index:1;margin:1px 2px;border-radius:999px;background:var(--off-soft);color:var(--text-2);font-size:10px;font-weight:700;line-height:20px;text-align:center;white-space:nowrap}.g-mail.left{background:var(--warn-soft);color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn)}.g-legend{display:flex;flex-wrap:wrap;gap:6px 16px}.g-legend i{display:inline-block;width:18px;height:12px;margin:0;padding:0;vertical-align:-1px;box-shadow:none;border-radius:3px}.g-legend .g-mail{border-radius:999px}
 </style></head><body>
-<aside class="side" id="side" aria-label="주 메뉴"><a class="brand" href="#/"><span class="logo" role="img" aria-label="YG-1"></span><b>면접관 화면</b></a><nav id="nav"></nav></aside>
+<aside class="side" id="side" aria-label="주 메뉴"><a class="brand" href="#/"><span class="logo" role="img" aria-label="YG-1"></span><b>면접관 화면</b></a><button type="button" id="navAll" class="fold-all" hidden></button><nav id="nav"></nav></aside>
 <button type="button" class="fold-side" id="sideBtn" aria-label="메뉴 접기" title="메뉴 접기" aria-expanded="true"><svg class="i" viewBox="0 0 24 24"><path class="sc" d="M15 6l-6 6 6 6"/><path class="so" d="M9 6l6 6-6 6"/></svg></button>
 <div class="shell">
 <header class="top"><a class="brand" href="#/"><span class="logo" role="img" aria-label="YG-1"></span><b>면접관 화면</b></a>
   <div class="tools">
     <span id="user"></span>
-    <details class="pop" id="bell" hidden><summary class="icbtn" aria-label="할 일 알림" title="할 일 알림">🔔<span class="bdg" id="bellNum" hidden></span></summary><div class="popbox" id="bellList"></div></details>
+    <details class="pop" id="bell" hidden><summary class="icbtn" aria-label="업무 알림" title="업무 알림">🔔<span class="bdg" id="bellNum" hidden></span></summary><div class="popbox" id="bellList"></div></details>
     <details class="pop" id="gear"><summary class="icbtn" aria-label="화면 설정" title="화면 설정">⚙️</summary><div class="popbox"><b>화면 설정</b>
     <div class="seg" role="group" aria-label="화면 표준 선택">
       <button type="button" data-set-style="formal" aria-label="A-Type" aria-pressed="true" title="A-Type: 분석적·공식적"><span class="sw"></span><span class="lbl-l">A-Type</span></button>
@@ -348,18 +359,18 @@ form:has([name=mode][value=화상]:checked) .offline,form:has([name=mode][value=
     </div>
     <button type="button" class="opt" id="themeBtn" aria-label="어두운 화면으로 전환" title="Dark / Light">
       <svg class="i on-light" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      <svg class="i on-dark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>밝기 바꾸기</span>
+      <svg class="i on-dark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>밝기 변경</span>
     </button>
     <button type="button" class="opt" id="fsBtn" aria-label="전체 화면" title="전체 화면">
       <svg class="i fs-enter" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
       <svg class="i fs-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>전체 화면</span>
     </button>
     <button type="button" class="opt" id="topBtn"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg><span>위쪽 줄 접기</span></button>
-    <a class="opt" href="#/me" id="mine">비밀번호 바꾸기</a></div></details>
+    <a class="opt" href="#/me" id="mine">비밀번호 변경</a></div></details>
     <button type="button" class="icbtn" id="logout" aria-label="로그아웃" title="로그아웃" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3v9M6.500 6.500a8 8 0 1 0 11 0"/></svg></button>
   </div>
 </header>
-<div id="mode"></div><main id="main">불러오는 중입니다.</main></div>
+<div id="mode"></div><main id="main">불러오는 중</main></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button type="button" class="topopen" id="topOpen" aria-label="상단 펼치기" title="상단 펼치기"><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
 <script>
@@ -379,7 +390,7 @@ form:has([name=mode][value=화상]:checked) .offline,form:has([name=mode][value=
   function sideSync(){var off=root.classList.contains('side-off'),b=$('#sideBtn');b.setAttribute('aria-expanded',String(!off));b.title=off?'메뉴 펼치기':'메뉴 접기';b.setAttribute('aria-label',b.title)}
   $('#sideBtn').addEventListener('click',function(){save('hrui-side',root.classList.toggle('side-off')?'off':'on');sideSync()});sideSync();
   $('#fsBtn').addEventListener('click',function(){
-    var fail=function(){toast('전체 화면을 열 수 없습니다. F11 키를 사용하세요.')};
+    var fail=function(){toast('전체 화면 전환 불가. F11 키 사용')};
     if(document.fullscreenElement)document.exitFullscreen();else if(root.requestFullscreen)root.requestFullscreen().catch(fail);else fail();
   });
   document.addEventListener('fullscreenchange',function(){var on=!!document.fullscreenElement,b=$('#fsBtn');root.classList.toggle('is-fs',on);b.title=on?'전체 화면 끝내기':'전체 화면';b.setAttribute('aria-label',b.title)});
