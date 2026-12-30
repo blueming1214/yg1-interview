@@ -122,6 +122,7 @@ html[data-style=formal][data-theme=light] .seg button[aria-pressed=true]{backgro
 .seg .sw.s{border-radius:50%;background:#5B3DF5}
 .icbtn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--head-line);border-radius:var(--r-sm);
   background:transparent;color:var(--head-text);transition:background-color .15s}
+html #logout{width:auto;padding:0 12px;gap:6px;font-size:13px;font-weight:600;border-radius:var(--r-sm);white-space:nowrap}html[data-style=soft] #logout{width:auto;border-radius:11px}#logout:disabled{opacity:.5;cursor:wait}@media(max-width:480px){html #logout{padding:0 9px}#logout span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .icbtn:hover{background:rgba(127,140,160,.18)}
 html[data-style=soft] .icbtn{border-radius:50%}
 .opt .on-dark,.opt .fs-exit{display:none}
@@ -275,7 +276,7 @@ td{overflow-wrap:break-word}tr:last-child td{border-bottom:0}tr:hover td{backgro
 html[data-style=formal] td+td{border-left:1px solid var(--line)}
 html[data-style=soft] th:first-child{border-radius:12px 0 0 12px}html[data-style=soft] th:last-child{border-radius:0 12px 12px 0}
 th label.in{color:inherit}
-.review{table-layout:fixed}.review thead th:first-child{width:17%}.review td>p:first-child{margin-top:0}.review td .small{padding-inline:10px}.review thead th:last-child{width:44%}.review.with-fit thead th:nth-child(2){width:50%}.review.with-fit thead th:last-child{width:auto}.fit-x{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px 20px}.fit-x p:first-child{margin-top:0}.fit-x .checks{margin-top:10px}.review label.in{margin:0 12px 8px 0}
+.review{table-layout:fixed}.review thead th:first-child{width:17%}.review td>p:first-child{margin-top:0}html main .review td button.small{padding-inline:6px}.review thead th:last-child{width:44%}.review.with-fit thead th:nth-child(2){width:50%}.review.with-fit thead th:last-child{width:auto}.review.with-fit thead:has(th:nth-child(4)) th{width:28%}.review.with-fit thead:has(th:nth-child(4)) th:first-child{width:17%}.review.with-fit thead:has(th:nth-child(4)) th:nth-child(2){width:26%}.votes .chip{white-space:nowrap;padding-inline:8px}.review.with-fit thead:has(th:nth-child(4)) th:nth-child(3){width:33%}.fit-x{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px 20px}.fit-x p:first-child{margin-top:0}.fit-x .checks{margin-top:10px}.review label.in{margin:0 12px 8px 0}
 @media(max-width:767px){.review,.review tbody,.review tr,.review td{display:block;width:auto}.review thead{display:none}.review td{border:0!important;padding:6px 0}.review tr{border-bottom:1px solid var(--line);padding:10px 0}}
 .slots{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}.chip.slot{min-height:46px;padding:6px 18px;border-radius:12px;font-size:var(--fs-md,15px);font-weight:700;margin:0;font-variant-numeric:tabular-nums}.chip.slot small{font-weight:600;opacity:.8}.row.other{align-items:flex-end;border-top:1px solid var(--line);padding-top:14px}.row.other>b{padding-bottom:10px}.row.other input,.row.other select{min-width:150px}
 .votes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.votes .chip{flex:1;justify-content:center;min-height:40px;margin:0;font-weight:700;border-radius:10px}.votes .v-합격:has(:checked){background:#14804A;border-color:#14804A;color:#fff}.votes .v-보류:has(:checked){background:#9A5B00;border-color:#9A5B00;color:#fff}.votes .v-불합격:has(:checked){background:#C22F2F;border-color:#C22F2F;color:#fff}.review .who{font-size:17px}
@@ -375,7 +376,7 @@ main .tolink,main .tolink:hover{min-height:0!important;padding:2px 6px!important
     </button>
     <button type="button" class="opt" id="topBtn"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg><span>위쪽 줄 접기</span></button>
     <a class="opt" href="#/me" id="mine">비밀번호 변경</a></div></details>
-    <button type="button" class="icbtn" id="logout" aria-label="로그아웃" title="로그아웃" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3v9M6.500 6.500a8 8 0 1 0 11 0"/></svg></button>
+    <button type="button" class="icbtn" id="logout" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3v9M6.500 6.500a8 8 0 1 0 11 0"/></svg><span>로그아웃</span></button>
   </div>
 </header>
 <div id="mode"></div><main id="main">불러오는 중</main></div>
