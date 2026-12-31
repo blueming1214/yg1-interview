@@ -139,7 +139,7 @@ html[data-style=formal] .fold-top{border-radius:var(--r-sm)}
 html[data-style=formal] .topopen{border-radius:0 0 var(--r-md) var(--r-md)}
 html.top-off header.top{display:none}
 html.top-off .topopen{display:inline-flex}
-@media print{.fold-top,.topopen{display:none!important}}
+@media print{.report details.info{display:none!important}.fold-top,.topopen{display:none!important}}
 
 /* ---------- 왼쪽 메뉴 (표준 UI의 사이드바) ---------- */
 .fold-side{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:var(--pri);color:var(--on-pri);border:2px solid var(--surface);box-shadow:var(--shadow-2);position:fixed;z-index:60;top:calc(var(--top-h) - 15px);left:calc(var(--nav-w) - 14px);width:28px;height:28px;border-radius:50%;padding:0;transition:transform .15s,box-shadow .15s}
